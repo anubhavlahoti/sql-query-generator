@@ -1,0 +1,23 @@
+[flake8]
+# Flake8 configuration for code quality
+
+max-line-length = 120
+exclude =
+    .git,
+    __pycache__,
+    venv,
+    env,
+    .venv,
+    .pytest_cache,
+    *.egg-info,
+    build,
+    dist
+
+ignore =
+    E203,  # Whitespace before ':'
+    E266,  # Too many leading '#' for block comment
+    W503,  # Line break before binary operator
+    E501,  # Line too long (handled by black)
+
+per-file-ignores =
+    __init__.py:F401

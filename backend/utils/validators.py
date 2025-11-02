@@ -130,3 +130,71 @@ class QuestionValidator:
                 ambiguities.append("Sort direction not specified.")
 
         return ambiguities
+
+
+# Convenience wrapper functions for easier imports
+def validate_schema_safety(schema: str) -> Tuple[bool, str]:
+    """
+    Validate database schema for safety
+
+    Args:
+        schema: Database schema string
+
+    Returns:
+        Tuple[bool, str]: (is_valid, error_message or None)
+    """
+    from config.settings import settings
+
+    # Check if empty or whitespace only
+    if not schema or not schema.strip():
+        return False, "Schema cannot be empty"
+
+    # Check length
+    if len(schema) > settings.MAX_SCHEMA_SIZE:
+        return False, f"Schema is too long (max {settings.MAX_SCHEMA_SIZE} characters)"
+
+    # Use the class method for validation
+    is_valid, error = SchemaValidator.validate_schema(schema)
+    return is_valid, error if error else None
+
+
+def validate_question_safety(question: str) -> Tuple[bool, str]:
+    """
+    Validate question for safety
+
+    Args:
+        question: Natural language question
+
+    Returns:
+        Tuple[bool, str]: (is_valid, error_message or None)
+    """
+    from config.settings import settings
+
+    # Check if empty or whitespace only
+    if not question or not question.strip():
+        return False, "Question cannot be empty"
+
+    # Check length
+    if len(question) > settings.MAX_QUESTION_LENGTH:
+        return False, f"Question is too long (max {settings.MAX_QUESTION_LENGTH} characters)"
+
+    # Use the class method for validation
+    is_valid, error = QuestionValidator.validate_question(question)
+    return is_valid, error if error else None
+
+
+def detect_ambiguities(question: str, schema_tables: List[str] = None) -> List[str]:
+    """
+    Detect ambiguities in the question
+
+    Args:
+        question: Natural language question
+        schema_tables: Optional list of table names from schema
+
+    Returns:
+        List[str]: List of detected ambiguities
+    """
+    if schema_tables is None:
+        schema_tables = []
+
+    return QuestionValidator.detect_ambiguity(question, schema_tables)
