@@ -212,15 +212,6 @@ Response (Clarification):
 }
 ```
 
-## 🧪 Testing
-
-### Manual Testing
-
-1. **Test with example schema**: Click "Load Example" button
-2. **Test clarifications**: Ask ambiguous questions like "Show recent orders"
-3. **Test error handling**: Provide invalid schema or empty inputs
-4. **Test SQL generation**: Ask specific, clear questions
-
 ### API Testing
 
 Use the interactive API docs at `http://localhost:8000/docs`
@@ -297,18 +288,6 @@ npm run preview
 - Set up monitoring and alerting
 - Use secrets management (AWS Secrets Manager, etc.)
 
-## 🤝 Contributing
-
-This project follows coding best practices from:
-`/Coding Best Practise/Coding Best Practise.md`
-
-Key principles:
-- Architecture thinking before coding
-- Layered architecture pattern
-- SOLID principles
-- Comprehensive error handling
-- Structured logging
-- Security-first approach
 
 ## 📝 License
 
