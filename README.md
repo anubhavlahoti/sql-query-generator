@@ -1,6 +1,6 @@
 # SQL Query Generator
 
-A web application that converts natural language questions into SQL queries using Perplexity AI. It asks for clarification when a question is ambiguous, and pairs a tested FastAPI backend with a React frontend.
+A web application that converts natural language questions into SQL queries using Perplexity AI. It asks for clarification when a question is ambiguous, and pairs a FastAPI backend with a React frontend.
 
 ## 🎯 Features
 
