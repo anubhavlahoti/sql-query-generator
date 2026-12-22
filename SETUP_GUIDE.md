@@ -1,4 +1,4 @@
-# Quick Setup Guide
+# Setup Guide
 
 Complete setup instructions for the SQL Query Generator application.
 
@@ -201,6 +201,36 @@ After setup, verify everything works:
 
 3. **Get Final Query:**
    - SQL query will be generated based on your clarifications
+
+## Writing Good Questions
+
+Specific questions give better SQL. Vague ones trigger the clarification step.
+
+| Clear | Ambiguous |
+|-------|-----------|
+| Show top 5 users by order total in last 30 days | Top users (by what? how many?) |
+| List products with price greater than $100 | Some orders (which ones?) |
+| Count orders per user for active users | Show recent stuff (what is recent?) |
+
+Describe your schema one table at a time, with keys marked:
+
+```
+Table: users
+- user_id (INT, PRIMARY KEY)
+- name (VARCHAR)
+
+Table: orders
+- order_id (INT, PRIMARY KEY)
+- user_id (INT, FOREIGN KEY -> users.user_id)
+```
+
+## Customizing
+
+| To change | Edit |
+|-----------|------|
+| AI prompt | `backend/services/perplexity_service.py` |
+| Validation rules | `backend/utils/validators.py` |
+| UI | `frontend/src/components/` |
 
 ## Common Setup Issues
 
