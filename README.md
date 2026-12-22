@@ -1,6 +1,6 @@
 # SQL Query Generator
 
-A production-ready web application that converts natural language questions into SQL queries using Perplexity AI. Built following software engineering best practices with proper architecture, security, and error handling.
+A web application that converts natural language questions into SQL queries using Perplexity AI. It asks for clarification when a question is ambiguous, and pairs a tested FastAPI backend with a React frontend.
 
 ## 🎯 Features
 
@@ -9,7 +9,7 @@ A production-ready web application that converts natural language questions into
 - **Schema Validation**: Comprehensive input validation and security checks
 - **Real-time Generation**: Fast query generation with Perplexity AI
 - **Modern UI**: Clean, responsive interface built with React
-- **Production Ready**: Structured logging, error handling, and monitoring
+- **Observability**: Structured logging, error handling, and a health check endpoint
 
 ## 🏗️ Architecture
 
@@ -42,6 +42,8 @@ sql-query-generator/
 6. **Error Handling**: Comprehensive error handling with proper error codes
 
 ## 🚀 Quick Start
+
+For detailed steps and common fixes, see the [Setup Guide](SETUP_GUIDE.md).
 
 ### Prerequisites
 
@@ -291,7 +293,7 @@ npm run preview
 
 ## 📝 License
 
-MIT License
+[MIT License](LICENSE)
 
 ## 🆘 Troubleshooting
 
